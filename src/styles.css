@@ -855,11 +855,15 @@
     font-size: 27px;
   }
   .tribune-acts {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75em), 1fr));
+    width: min(100%, 400px);
     gap: 12px;
-    margin-top: 45px;
+    margin: 45px auto 0;
+  }
+
+  .tribune-acts .btn {
+    padding-inline: 12px;
   }
 
   .debate .chip {

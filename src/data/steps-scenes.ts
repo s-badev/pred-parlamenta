@@ -8,7 +8,7 @@ export interface StepsScene {
   /** Отляво надясно. Първите двама гледат надясно, другите се обръщат огледално. */
   cast: readonly [string, string, string, string];
   /** Табелите в публиката. Показват се само когато се събират цели. */
-  signs: readonly [string, string];
+  signs: readonly string[];
 }
 
 const background = "/scenes/stalbi.webp";
@@ -24,7 +24,7 @@ export const stepsScenes: readonly StepsScene[] = [
     id: "stalbi-2",
     background,
     cast: ["chervenata-dama", "batse", "dalgiya", "startap-kmeta"],
-    signs: ["Плочката мърда", "Има ли кворум?"],
+    signs: ["Има ли кворум?"],
   },
   {
     id: "stalbi-3",
@@ -36,7 +36,7 @@ export const stepsScenes: readonly StepsScene[] = [
     id: "stalbi-4",
     background,
     cast: ["barikadata", "voyvodata", "harvardskiya", "atakata"],
-    signs: ["Има ли кворум?", "Плочката мърда"],
+    signs: ["Има ли кворум?"],
   },
   {
     id: "stalbi-5",

@@ -33,7 +33,7 @@ export function DutyHero() {
               height={900}
               className="pointer-events-none absolute right-[-6%] bottom-0 h-[82%] max-h-120 w-auto max-w-none max-sm:h-60"
             />
-            <div className="relative z-10 mt-auto flex w-[58%] flex-col items-start gap-3.5 pt-5 max-sm:min-h-44 max-sm:justify-end">
+            <div className="relative z-10 mt-auto grid w-[58%] grid-cols-[minmax(0,max-content)] gap-3.5 pt-5 max-sm:min-h-44 max-sm:content-end max-sm:[&>.btn]:px-3">
               <Link
                 to="/chat/$heroId"
                 params={{ heroId: duty.hero.id }}

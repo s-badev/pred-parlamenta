@@ -1,0 +1,8 @@
+mockup
+public
+docs
+bun.lock
+src/routeTree.gen.ts
+.output
+.netlify
+dist

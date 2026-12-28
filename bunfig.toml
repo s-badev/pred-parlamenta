@@ -1,0 +1,4 @@
+[install]
+saveTextLockfile = true
+# Пропуска версии, публикувани преди по-малко от 24 часа.
+minimumReleaseAge = 86400

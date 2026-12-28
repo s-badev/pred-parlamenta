@@ -1,0 +1,18 @@
+node_modules
+dist
+.output
+.netlify
+.nitro
+.tanstack
+*.local
+*.log
+.DS_Store
+
+# Ключовете никога не влизат в repo-то
+.env
+.env.*
+
+# Суровите картинки са големи; в проекта влизат готовите от public/
+art/portreti/
+art/igra/
+.claude/

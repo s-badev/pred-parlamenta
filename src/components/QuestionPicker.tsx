@@ -15,7 +15,7 @@ export function CategoryChips({
     <div
       role="group"
       aria-label="Категории"
-      className="grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-3.5 max-sm:[&>.chip]:px-2.5 max-sm:[&>.chip]:text-left max-sm:[&>.chip]:text-[15px]"
+      className="grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-3.5 max-sm:grid-cols-[repeat(auto-fit,minmax(min(100%,9em),1fr))] max-sm:[&>.chip]:px-2.5 max-sm:[&>.chip]:text-left max-sm:[&>.chip]:text-[15px]"
     >
       {categories.map(({ id, label, icon: Icon }) => (
         <button

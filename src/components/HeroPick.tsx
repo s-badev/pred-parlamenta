@@ -37,13 +37,19 @@ export function HeroPick<T extends Character>({
         loading={eager ? "eager" : "lazy"}
         style={{ objectPosition: `${hero.focusX ?? 50}% 0` }}
       />
-      <span className="flex min-h-14 items-center justify-between gap-2 px-3 py-2">
-        <span>
-          <span className="block text-[17px] leading-tight font-bold">{shortName(hero)}</span>
+      <span className="flex min-h-14 min-w-0 items-center px-3 py-2">
+        <span className="min-w-0 [overflow-wrap:anywhere] hyphens-auto">
+          <span className="block text-[17px] leading-tight font-bold max-sm:text-[14px]">
+            {shortName(hero)}
+          </span>
           {note ? <span className="block text-[15px] leading-tight">{note}</span> : null}
         </span>
-        {pressed ? <Check strokeWidth={3} aria-hidden="true" /> : null}
       </span>
+      {pressed ? (
+        <span className="pick-check">
+          <Check strokeWidth={3} aria-hidden="true" />
+        </span>
+      ) : null}
     </button>
   );
 }

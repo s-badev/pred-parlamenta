@@ -32,7 +32,9 @@ function Welcome() {
     <AppShell>
       <div className="on-paper border-b-6 border-double border-graphite pt-[clamp(10px,1.6vw,18px)] pb-[clamp(8px,1vw,12px)]">
         <div className="wrap flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <h1 className="pb-[.06em] text-[clamp(56px,9.6vw,138px)] leading-[.8]">{APP_NAME}</h1>
+          <h1 className="pb-[.06em] text-[clamp(56px,9.6vw,138px)] max-sm:text-[52px] leading-[.8]">
+            {APP_NAME}
+          </h1>
           <p className="quote pb-1.5 text-[clamp(17px,1.5vw,21px)] leading-[1.35] md:max-w-[23ch]">
             {APP_TAGLINE}
           </p>

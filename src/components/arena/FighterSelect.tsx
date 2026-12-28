@@ -40,7 +40,7 @@ const kinds = [
 const levels = Object.entries(LEVEL_LABELS) as [Difficulty, string][];
 
 const CHIPS =
-  "flex flex-wrap gap-x-2.5 gap-y-3 max-sm:grid max-sm:w-full max-sm:[&>.chip]:justify-center max-sm:[&>.chip]:px-2 max-sm:[&>.chip]:text-center max-sm:[&>.chip]:text-[15px]";
+  "flex flex-wrap gap-x-2.5 gap-y-3 max-sm:w-full max-sm:[&>.chip]:flex-auto max-sm:[&>.chip]:justify-center max-sm:[&>.chip]:px-2 max-sm:[&>.chip]:text-center max-sm:[&>.chip]:text-[15px]";
 
 /** Пази двамата различни: ако избереш противника си, той се сменя с първия друг. */
 export function withPlayer(setup: Setup, player: Character): Setup {
@@ -83,7 +83,7 @@ export function FighterSelect({
     <>
       <div className="wrap w-full py-[clamp(16px,2.4vw,30px)]">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-          <div role="group" aria-label="Игра" className={`${CHIPS} max-sm:grid-cols-2`}>
+          <div role="group" aria-label="Игра" className={CHIPS}>
             {kinds.map(({ id, label }) => (
               <button
                 key={id}
@@ -96,7 +96,7 @@ export function FighterSelect({
               </button>
             ))}
           </div>
-          <div role="group" aria-label="Режим" className={`${CHIPS} max-sm:grid-cols-2`}>
+          <div role="group" aria-label="Режим" className={CHIPS}>
             {modes.map(({ id, label }) => (
               <button
                 key={id}
@@ -110,7 +110,7 @@ export function FighterSelect({
             ))}
           </div>
           {ladder ? null : (
-            <div role="group" aria-label="Трудност" className={`${CHIPS} max-sm:grid-cols-3`}>
+            <div role="group" aria-label="Трудност" className={CHIPS}>
               {levels.map(([id, label]) => (
                 <button
                   key={id}
@@ -148,24 +148,30 @@ export function FighterSelect({
         </div>
 
         {ladder ? null : (
-          <div role="group" aria-label="Арена" className="mt-4 grid grid-cols-3 gap-2 sm:gap-2.5">
-            {arenas.map(({ id, name, layers }) => (
-              <button
-                key={id}
-                type="button"
-                className="pick"
-                aria-pressed={setup.arenaId === id}
-                onClick={() => onChange({ ...setup, arenaId: id })}
-              >
-                <span
-                  className="block h-16 w-full border-b-4 border-line bg-cover bg-center sm:h-24"
-                  style={{ backgroundImage: `url(${layers[0]!.src})` }}
-                />
-                <span className="flex min-h-12 items-center px-3 py-2 text-[17px] leading-tight font-bold max-sm:px-2 max-sm:text-[14px]">
-                  {name}
-                </span>
-              </button>
-            ))}
+          <div className="@container mt-4">
+            <div
+              role="group"
+              aria-label="Арена"
+              className="grid grid-cols-3 gap-2 @max-[20em]:grid-cols-1 sm:gap-2.5"
+            >
+              {arenas.map(({ id, name, layers }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="pick @max-[20em]:grid-cols-[96px_minmax(0,1fr)]"
+                  aria-pressed={setup.arenaId === id}
+                  onClick={() => onChange({ ...setup, arenaId: id })}
+                >
+                  <span
+                    className="block h-16 w-full border-b-4 border-line bg-cover bg-center sm:h-24"
+                    style={{ backgroundImage: `url(${layers[0]!.src})` }}
+                  />
+                  <span className="flex min-h-12 items-center px-3 py-2 text-[17px] leading-tight font-bold max-sm:px-2 max-sm:text-[14px]">
+                    {name}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
@@ -256,11 +262,11 @@ function Corner({
         className={`absolute bottom-[8%] h-[90%] max-sm:bottom-[17%] max-sm:h-[78%] w-auto max-w-none -translate-x-1/2 ${right ? "left-[42%] -scale-x-100" : "left-[58%]"}`}
       />
       <figcaption
-        className={`absolute bottom-2.5 max-w-[calc(100%-14px)] border-2 border-paper bg-graphite px-3 pt-1 pb-1.5 ${right ? "right-2.5 text-right" : "left-2.5"}`}
+        className={`absolute bottom-2.5 max-w-[calc(100%-14px)] border-2 border-paper bg-graphite px-3 pt-1 pb-1.5 ${right ? "right-2.5 text-right" : "left-2.5"} max-sm:px-1.5`}
         style={{ boxShadow: `0 4px 0 ${hero.frameColor}` }}
       >
         <span className="block text-[15px] leading-tight text-mute-dark">{title}</span>
-        <span className="block font-display text-[clamp(21px,3vw,40px)] leading-none font-black">
+        <span className="block font-display text-[clamp(21px,3vw,40px)] leading-none font-black max-sm:text-[18px]">
           {shortName(hero)}
         </span>
         <span className="block text-[15px] leading-tight max-sm:hidden">{hero.specialName}</span>
@@ -296,24 +302,26 @@ function Roster({
         <h2 className="text-[clamp(30px,3.4vw,44px)]">{title}</h2>
         {children}
       </div>
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5 xl:grid-cols-9 max-sm:[&_.pick>span]:px-2">
-        {readyPoliticians.map((hero) => (
-          <HeroPick
-            key={hero.id}
-            hero={hero}
-            pressed={hero.id === selected}
-            disabled={hero.id === blocked}
-            onPick={onPick}
-          />
-        ))}
-        <button type="button" className="pick" aria-label={random} onClick={pickRandom}>
-          <span className="grid aspect-square w-full place-content-center border-b-4 border-line">
-            <Dices aria-hidden="true" style={{ width: 44, height: 44 }} />
-          </span>
-          <span className="flex min-h-14 items-center px-3 py-2 text-[17px] leading-tight font-bold">
-            Случаен
-          </span>
-        </button>
+      <div className="@container">
+        <div className="grid grid-cols-3 gap-2 @max-[19em]:grid-cols-2 sm:grid-cols-6 sm:gap-2.5 xl:grid-cols-9 max-sm:[&_.pick>span]:px-1.5">
+          {readyPoliticians.map((hero) => (
+            <HeroPick
+              key={hero.id}
+              hero={hero}
+              pressed={hero.id === selected}
+              disabled={hero.id === blocked}
+              onPick={onPick}
+            />
+          ))}
+          <button type="button" className="pick" aria-label={random} onClick={pickRandom}>
+            <span className="grid aspect-square w-full place-content-center border-b-4 border-line">
+              <Dices aria-hidden="true" style={{ width: 44, height: 44 }} />
+            </span>
+            <span className="flex min-h-14 items-center px-3 py-2 text-[17px] leading-tight font-bold">
+              Случаен
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );

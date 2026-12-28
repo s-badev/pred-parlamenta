@@ -15,13 +15,13 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="on-dark sticky top-0 z-20 border-b-2 border-paper bg-graphite">
-        <nav aria-label="Главно меню" className="wrap flex min-h-13 max-sm:px-0">
+        <nav aria-label="Главно меню" className="wrap flex min-h-13 flex-wrap max-sm:px-0">
           {nav.map(({ to, label }) => (
             <Link
               key={to}
               to={to}
               activeOptions={{ exact: to === "/", includeSearch: false }}
-              className="navlink max-sm:flex-1 max-sm:px-1 max-sm:text-[15px]"
+              className="navlink max-sm:min-h-12 max-sm:flex-auto max-sm:px-0.5 max-sm:text-[14px]"
             >
               {label}
             </Link>

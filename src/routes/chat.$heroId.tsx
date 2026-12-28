@@ -3,6 +3,7 @@ import { MessageCirclePlus, Share2, Swords, Users } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { AppShell } from "@/components/AppShell";
+import { OtherAnswers } from "@/components/OtherAnswers";
 import { QuestionList } from "@/components/QuestionPicker";
 import { Portrait, Reply, SpeechBubble, Typing } from "@/components/speech";
 import { EmptyState, ErrorState, Loading } from "@/components/states";
@@ -53,7 +54,7 @@ function Chat() {
   return (
     <AppShell>
       <div className="on-paper grow py-[clamp(20px,3vw,44px)]">
-        <div className="wrap grid items-start gap-x-14 gap-y-7 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
+        <div className="wrap grid max-w-[1500px]! items-start gap-x-14 gap-y-7 md:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
           <header className="grid gap-4 max-md:grid-cols-[132px_minmax(0,1fr)] max-md:items-center md:sticky md:top-20">
             <Portrait hero={hero} />
             <div>
@@ -198,6 +199,7 @@ function Conversation({
             </Link>
             <NewQuestion hero={hero} />
           </div>
+          <OtherAnswers answers={answers.data ?? []} heroId={hero.id} />
         </>
       ) : (
         <EmptyState title={`${hero.name} още няма отговор на този въпрос`}>

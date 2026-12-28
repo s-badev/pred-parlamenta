@@ -113,6 +113,23 @@ describe("страници", () => {
     expect(await screen.findByTestId("reply", {}, { timeout: 2500 })).toHaveTextContent("чая");
   });
 
+  it("чатът показва още трима по същия въпрос и води към техния отговор", async () => {
+    const router = await open("/chat/sokola?q=koalicii-1");
+    const list = await screen.findByRole("region", { name: "Чуй и другите" }, { timeout: 2500 });
+    const links = within(list).getAllByRole("link");
+    expect(links).toHaveLength(3);
+    const targets = links.map((link) => new URL(link.getAttribute("href")!, "http://x"));
+    expect(new Set(targets.map((url) => url.pathname)).size).toBe(3);
+    expect(targets.map((url) => url.pathname)).not.toContain("/chat/sokola");
+    const quote = links[0]!.querySelector(".quote")!.textContent;
+    fireEvent.click(links[0]!);
+    await waitFor(() => expect(router.state.location.pathname).toBe(targets[0]!.pathname));
+    // Старата реплика остава, докато новият разговор се зареди.
+    await waitFor(() => expect(screen.getByTestId("reply")).toHaveTextContent(quote), {
+      timeout: 2500,
+    });
+  });
+
   it("дебатът: трима различни, гласуване и класация", async () => {
     const router = await open("/debate?q=magistrali-1");
     expect(await screen.findAllByTestId("speaker")).toHaveLength(3);

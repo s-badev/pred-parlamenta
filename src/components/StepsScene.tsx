@@ -114,6 +114,7 @@ function Cast({
           className="spot"
           style={{ "--i": index } as CSSProperties}
           data-flip={index > 1}
+          data-odd={index % 2 === 1}
           data-talking={shown === index}
           data-testid="spot"
           aria-label={`${member.name}: разговор или двубой`}

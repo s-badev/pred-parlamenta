@@ -155,7 +155,13 @@ export function Fight({
         {failed ? (
           <div role="alert" className="cover">
             <p className="text-xl font-bold">Арената не се зареди. Провери връзката.</p>
-            <button type="button" className="btn btn-fight" onClick={onRematch}>
+            {/* Неуспешният import() остава кеширан, а след деплой старите файлове ги няма:
+                помага само презареждане. */}
+            <button
+              type="button"
+              className="btn btn-fight"
+              onClick={() => window.location.reload()}
+            >
               Опитай пак
             </button>
           </div>

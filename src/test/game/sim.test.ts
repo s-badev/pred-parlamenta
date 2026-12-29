@@ -322,3 +322,57 @@ describe("рундове", () => {
     expect(match.bodies[1].hp).toBe(100);
   });
 });
+
+describe("клек и новите удари", () => {
+  const hits = (p1: Partial<Controls>, p2: Partial<Controls> = {}) => {
+    const match = start();
+    near(match);
+    run(match, 100, {}, p2);
+    return { match, hit: ofType(run(match, 400, p1, p2), "hit").filter((event) => event.by === 0) };
+  };
+
+  it("клекът спира на място и обикновеният удар минава над главата", () => {
+    const { match, hit } = hits({ punch: true }, { down: true, left: true });
+    expect(match.bodies[1].state).toBe("crouch");
+    expect(match.bodies[1].x).toBeCloseTo(56, 0);
+    expect(hit).toHaveLength(0);
+  });
+
+  it("ритникът стига клекналия", () => {
+    expect(hits({ kick: true }, { down: true }).hit).toHaveLength(1);
+  });
+
+  it("клек и удар е ъперкът: хваща клекналия и вдига противника", () => {
+    const { match, hit } = hits({ down: true, punch: true }, { down: true });
+    expect(match.bodies[0].variant).toBe("low");
+    expect(hit[0]?.damage).toBeGreaterThan(5.5);
+  });
+
+  it("метящият ритник се прескача", () => {
+    const match = start();
+    near(match);
+    run(match, 120, {}, { jump: true });
+    const events = run(match, 250, { down: true, kick: true });
+    expect(match.bodies[0].variant).toBe("low");
+    expect(ofType(events, "hit")).toHaveLength(0);
+  });
+
+  it("ритник в скок е отделен удар", () => {
+    const match = start();
+    run(match, 150, { jump: true });
+    run(match, 50, { kick: true });
+    expect(match.bodies[0].y).toBeGreaterThan(0);
+    expect(match.bodies[0].variant).toBe("air");
+  });
+
+  it("обикновените удари редуват две рисунки", () => {
+    const match = start();
+    const seen: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      run(match, 20, { punch: true });
+      seen.push(match.bodies[0].variant);
+      run(match, 600);
+    }
+    expect(seen).toEqual(["std", "alt", "std"]);
+  });
+});

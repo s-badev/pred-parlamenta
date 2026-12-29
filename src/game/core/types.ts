@@ -4,6 +4,7 @@ export interface Controls {
   left: boolean;
   right: boolean;
   jump: boolean;
+  down: boolean;
   block: boolean;
   punch: boolean;
   kick: boolean;
@@ -15,6 +16,7 @@ export const idleControls = (): Controls => ({
   left: false,
   right: false,
   jump: false,
+  down: false,
   block: false,
   punch: false,
   kick: false,
@@ -23,6 +25,8 @@ export const idleControls = (): Controls => ({
 
 export type Side = 0 | 1;
 export type AttackKind = "punch" | "kick" | "special";
+/** `low` е от клек, `air` е ритник в скок, `alt` само сменя рисунката. */
+export type Variant = "std" | "alt" | "low" | "air";
 
 export interface Body {
   side: Side;
@@ -39,6 +43,10 @@ export interface Body {
   stunMs: number;
   hp: number;
   meter: number;
+  /** Видът на текущия или последния удар. */
+  variant: Variant;
+  /** Кой удар идва с другата рисунка. */
+  alternate: { punch: boolean; kick: boolean };
   /** Текущата атака вече е уцелила. */
   landed: boolean;
   /** Удари поред без отговор. */

@@ -203,7 +203,8 @@ function strike(match: Match, by: Side, kind: AttackKind, events: GameEvent[]) {
   const target = match.bodies[other(by)];
   attacker.landed = true;
   const x = (attacker.x + target.x) / 2 + attacker.facing * 18;
-  const y = Math.max(attacker.y, target.y) + (kind === "kick" ? 120 : 175);
+  const sweep = kind === "kick" && attacker.variant === "low";
+  const y = Math.max(attacker.y, target.y) + (sweep ? 24 : kind === "kick" ? 120 : 175);
 
   if (isCountering(target)) {
     setState(target, "idle");
@@ -246,10 +247,12 @@ function land(
     target.combo = 0;
     const breaks = attacker.combo >= COMBO_BREAK;
     target.vx = away * attack.knockback * (breaks ? 1.9 : 1);
+    const uppercut = kind === "punch" && attacker.variant === "low";
     if (kind === "special" || breaks) target.vy = 330;
+    else if (uppercut) target.vy = 260;
     target.buffered = null;
     setState(target, "hit");
-    target.stunMs = kind === "punch" ? 240 : kind === "kick" ? 330 : 520;
+    target.stunMs = kind === "special" ? 520 : kind === "kick" || uppercut ? 330 : 240;
     events.push({ type: "hit", by: attacker.side, kind, damage, combo: attacker.combo, x, y });
     if (breaks) attacker.combo = 0;
   }

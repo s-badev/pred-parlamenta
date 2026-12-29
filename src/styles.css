@@ -1812,8 +1812,8 @@
       display: grid;
       grid-template-columns: 64px 64px;
     }
-    .pad-move .key:nth-child(3) {
-      grid-column: 1 / -1;
+    /* Скок и клек са на горния ред. */
+    .pad-move .key:nth-child(n + 3) {
       grid-row: 1;
     }
     .pad-act {
@@ -1942,8 +1942,8 @@
       left: max(10px, env(safe-area-inset-left));
       grid-template-columns: 62px 62px;
     }
-    .fight .pad-move .key:nth-child(3) {
-      grid-column: 1 / -1;
+    /* Скок и клек са на горния ред. */
+    .fight .pad-move .key:nth-child(n + 3) {
       grid-row: 1;
     }
     .fight .pad-act {

@@ -33,7 +33,44 @@ export function hurtbox(body: Body): Box {
   return worldBox(body, hurtbox[body.state] ?? hurtbox.standing);
 }
 
-export const attackOf = (body: Body, kind: AttackKind): AttackSpec => body.spec[kind];
+/** Ударите от клек и в скок са еднакви за всички бойци. */
+const UPPERCUT: AttackSpec = {
+  damage: 6.5,
+  meterGain: 10,
+  startupMs: 120,
+  activeMs: 90,
+  recoveryMs: 230,
+  hitbox: { x: 10, y: 100, w: 84, h: 170 },
+  knockback: 240,
+  hitStopMs: 60,
+};
+const SWEEP: AttackSpec = {
+  damage: 5.5,
+  meterGain: 9,
+  startupMs: 140,
+  activeMs: 90,
+  recoveryMs: 260,
+  hitbox: { x: 15, y: 0, w: 128, h: 22 },
+  knockback: 160,
+  hitStopMs: 50,
+};
+const AIR_KICK: AttackSpec = {
+  damage: 7.5,
+  meterGain: 11,
+  startupMs: 90,
+  activeMs: 220,
+  recoveryMs: 120,
+  hitbox: { x: 10, y: 40, w: 118, h: 96 },
+  knockback: 300,
+  hitStopMs: 60,
+};
+
+export function attackOf(body: Body, kind: AttackKind): AttackSpec {
+  if (body.variant === "low" && kind === "punch") return UPPERCUT;
+  if (body.variant === "low" && kind === "kick") return SWEEP;
+  if (body.variant === "air" && kind === "kick") return AIR_KICK;
+  return body.spec[kind];
+}
 
 /** Един и същ удар поне три пъти поред губи сила. */
 export const isSpamming = (recent: readonly AttackKind[]): boolean =>

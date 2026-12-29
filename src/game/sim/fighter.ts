@@ -1,6 +1,13 @@
 import type { Arena, FighterSpec, FighterState } from "@/types/character";
 
-import { idleControls, type AttackKind, type Body, type Controls, type Side } from "../core/types";
+import {
+  idleControls,
+  type AttackKind,
+  type Body,
+  type Controls,
+  type Side,
+  type Variant,
+} from "../core/types";
 import { attackOf, attackPhase, isSpamming, MAX_METER } from "./combat";
 
 export const WALK = 255;
@@ -26,6 +33,8 @@ export function createBody(side: Side, spec: FighterSpec): Body {
     stunMs: 0,
     hp: 100,
     meter: 0,
+    variant: "std",
+    alternate: { punch: false, kick: false },
     landed: false,
     combo: 0,
     comboMs: 0,
@@ -55,6 +64,8 @@ export function resetForRound(body: Body): void {
     tiredMs: 0,
     buffered: null,
     landed: false,
+    variant: "std",
+    alternate: { punch: false, kick: false },
   });
   setState(body, "idle");
 }
@@ -69,13 +80,22 @@ export const attackKind = (state: FighterState): AttackKind | null =>
   state === "punch" || state === "kick" || state === "special" ? state : null;
 
 const isFree = (body: Body): boolean =>
-  body.state === "idle" || body.state === "walk" || body.state === "block" || body.state === "jump";
+  ["idle", "walk", "block", "jump", "crouch"].includes(body.state);
 
 /** След точен удар: удар → ритник → специален. Никога назад, за да няма безкрайно комбо. */
 function canCancel(body: Body, next: AttackKind): boolean {
   if (!body.landed) return false;
   if (body.state === "punch") return next !== "punch";
   return body.state === "kick" && next === "special";
+}
+
+function variantOf(body: Body, kind: AttackKind, down: boolean): Variant {
+  if (kind === "special") return "std";
+  if (body.y > 0) return kind === "kick" ? "air" : "std";
+  if (down) return "low";
+  const alt = body.alternate[kind];
+  body.alternate = { ...body.alternate, [kind]: !alt };
+  return alt ? "alt" : "std";
 }
 
 export function canAttack(body: Body, kind: AttackKind): boolean {
@@ -126,6 +146,7 @@ export function stepFighter(
   // Ново движение
   const next = body.buffered?.kind;
   if (next && canAttack(body, next)) {
+    body.variant = variantOf(body, next, controls.down);
     setState(body, next);
     body.buffered = null;
     body.recent = [...body.recent.slice(-5), next];
@@ -138,19 +159,26 @@ export function stepFighter(
     signals.push(next);
   } else if (isFree(body) && body.y === 0) {
     const slide = friction(arena, body.x);
-    if (wantsJump) {
+    if (wantsJump && !controls.down) {
       setState(body, "jump");
       body.vy = JUMP_SPEED;
       const way = Number(controls.right) - Number(controls.left);
       body.vx = way * WALK * 1.05 * body.spec.stats.speed;
       signals.push("jump");
     } else {
-      const way = controls.block ? 0 : Number(controls.right) - Number(controls.left);
+      const planted = controls.block || controls.down;
+      const way = planted ? 0 : Number(controls.right) - Number(controls.left);
       const speed = WALK * body.spec.stats.speed * (way === body.facing ? 1 : BACK_WALK);
       // На мокрите плочки скоростта догонва бавно, затова се хлъзгаш.
       const grip = slide === 1 ? 1 : Math.min(1, slide * 60 * dt);
       body.vx += (way * speed - body.vx) * grip;
-      const state: FighterState = controls.block ? "block" : way ? "walk" : "idle";
+      const state: FighterState = controls.down
+        ? "crouch"
+        : controls.block
+          ? "block"
+          : way
+            ? "walk"
+            : "idle";
       if (state !== body.state) setState(body, state);
     }
   }

@@ -132,8 +132,10 @@ export function createAi(level: AiLevel, side: Side, rng: Rng) {
       // Срещу вечен блок отстъпва и чака отваряне.
       commit({ [away]: true }, pause);
     } else if (rng() < level.attack) {
-      const punch = distance < PUNCH_RANGE && rng() < 0.6;
-      commit(punch ? { punch: true } : { kick: true }, 60 + pause * 0.4);
+      // Срещу клек обикновеният удар минава отгоре, затова рита.
+      const punch = seen.state !== "crouch" && distance < PUNCH_RANGE && rng() < 0.6;
+      const down = rng() < 0.22;
+      commit({ ...(punch ? { punch: true } : { kick: true }), down }, 60 + pause * 0.4);
     } else if (rng() < 0.4) {
       commit({ [away]: true }, pause);
     } else {
@@ -142,7 +144,7 @@ export function createAi(level: AiLevel, side: Side, rng: Rng) {
     // Бутоните за удар се пускат между решенията, за да може да удари пак.
     const now = plan;
     if (now.punch || now.kick || now.special || now.jump) {
-      plan = { ...now, punch: false, kick: false, special: false, jump: false };
+      plan = { ...now, punch: false, kick: false, special: false, jump: false, down: false };
     }
     return now;
   };

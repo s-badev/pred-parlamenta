@@ -9,6 +9,7 @@ export const FIGHTER_STATES = [
   "idle",
   "walk",
   "jump",
+  "crouch",
   "punch",
   "kick",
   "block",
@@ -33,6 +34,22 @@ export const POSES = [
 export type Pose = (typeof POSES)[number];
 
 /**
+ * Вторият лист (мрежа 3 x 3, кадър 640 x 576, за да се побира легналият). Има го само при
+ * бойците с готови рисунки; останалите показват наклонени кадри от първия.
+ */
+export const EXTRA_POSES = [
+  "crouch",
+  "uppercut",
+  "sweep",
+  "airkick",
+  "highkick",
+  "hook",
+  "step2",
+  "down",
+] as const;
+export type ExtraPose = (typeof EXTRA_POSES)[number];
+
+/**
  * 10 състояния от 8 рисунки. `jump` е "step" + squash/stretch, а `ko` е "hit", завъртян и
  * приземен от енджина, под печата „ОСТАВКА!“.
  */
@@ -40,6 +57,7 @@ export const POSES_BY_STATE: Record<FighterState, readonly [Pose, ...Pose[]]> = 
   idle: ["idle"],
   walk: ["idle", "step"],
   jump: ["step"],
+  crouch: ["block"],
   punch: ["punch"],
   kick: ["kick"],
   block: ["block"],
@@ -65,6 +83,8 @@ export interface SpriteSheet {
   columns: 4;
   /** Точката между стъпалата в кадъра. Еднаква за всички пози, иначе героят „плува“. */
   anchor: { x: number; y: number };
+  /** /sprites/<id>-2.webp с позите от EXTRA_POSES. */
+  extra?: string;
 }
 
 export interface AttackSpec {

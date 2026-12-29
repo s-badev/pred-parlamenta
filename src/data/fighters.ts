@@ -42,6 +42,28 @@ type Tuning = Partial<FighterSpec["stats"]> & {
   victoryLines?: readonly string[];
 };
 
+/** Бойците с втори лист: клек, още удари и легнала поза. */
+const WITH_EXTRA: ReadonlySet<string> = new Set([
+  "grazhdanina",
+  "pilota",
+  "kokorcho",
+  "zhelezniya",
+  "batse",
+  "fenomena",
+  "atakata",
+  "harvardskiya",
+  "megafona",
+  "dalgiya",
+  "akademika",
+  "fb-boetsa",
+  "startap-kmeta",
+  "voyvodata",
+  "kapitana",
+  "sokola",
+  "stsenarista",
+  "sluzhebniya",
+]);
+
 function fighter(id: string, { special, victoryLines = [], ...stats }: Tuning): FighterSpec {
   return {
     sprite: {
@@ -50,11 +72,14 @@ function fighter(id: string, { special, victoryLines = [], ...stats }: Tuning): 
       frameHeight: 576,
       columns: 4,
       anchor: { x: 160, y: 540 },
+      ...(WITH_EXTRA.has(id) && { extra: `/sprites/${id}-2.webp` }),
     },
     heightScale: 1,
     hurtbox: {
       standing: { x: -36, y: 0, w: 72, h: 262 },
       jump: { x: -36, y: 24, w: 72, h: 220 },
+      // По-ниско от обикновения удар: той минава над главата.
+      crouch: { x: -40, y: 0, w: 80, h: 150 },
       block: { x: -36, y: 0, w: 66, h: 252 },
     },
     stats: { speed: 1, power: 1, defense: 1, ...stats },

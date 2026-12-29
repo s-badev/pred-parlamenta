@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
 
 import type { Control, Game } from "@/game";
@@ -22,6 +22,9 @@ export function Pads({ game, ready }: { game: Game | null; ready: boolean }) {
         </Key>
         <Key control="jump" hint="W" label="Скок" press={press}>
           <ArrowUp aria-hidden="true" />
+        </Key>
+        <Key control="down" hint="C" label="Клек" press={press}>
+          <ArrowDown aria-hidden="true" />
         </Key>
       </div>
       <div className="pad pad-act" role="group" aria-label="Удари">

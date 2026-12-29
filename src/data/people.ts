@@ -12,7 +12,7 @@ export const citizen: Citizen = {
   alt: "Гражданинът, млад мъж с тъмна коса и къса брада, в черен пуловер, със скръстени ръце",
   phrase: "Аз само за справка.",
   active: true,
-  specialName: "AI автоматизация",
+  specialName: "Народно кроше",
   fighter: fighters["grazhdanina"] ?? null,
   team: "citizen",
 };

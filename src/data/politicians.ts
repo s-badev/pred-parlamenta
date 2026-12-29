@@ -27,7 +27,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "pilota",
     name: "Пилота",
-    role: "Човекът в пилотската кабина",
+    role: "Премиер",
     frameColor: "#2B5B84",
     phrase: "Време е за ясна стратегия.",
     specialName: "Свръхзвуков ъперкът",
@@ -45,7 +45,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "fenomena",
     name: "Феномена",
-    role: "Човекът с телефона",
+    role: "Шиши",
     frameColor: "#5B2340",
     phrase: "От утре започва новото начало, ясно ли е?",
     specialName: "Тежката дума",
@@ -54,7 +54,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "harvardskiya",
     name: "Харвардския",
-    role: "Реформатор с кафе",
+    role: "Канадският реформатор",
     frameColor: "#3E8FA3",
     phrase: "Ще го реформираме още тази седмица!",
     specialName: "PowerPoint лазер",
@@ -119,8 +119,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "madam-dondukov",
     arena: false,
-    name: "Мадам „Дондуков“",
-    shortName: "Мадам Д.",
+    name: "Мадам Президент",
     role: "Институционален тон",
     frameColor: "#4B6FA5",
     phrase: "Нека спазваме институционалния тон.",
@@ -139,7 +138,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "zhelezniya",
     name: "Железния",
-    role: "Пазител на правилника",
+    role: "Пазителят на водопада",
     frameColor: "#7D8796",
     phrase: "По процедура, колега, седнете си.",
     specialName: "Процедурен блок",
@@ -185,7 +184,7 @@ export const politicians: readonly Politician[] = [
   politician({
     id: "atakata",
     name: "Атаката",
-    role: "Говори с главни букви",
+    role: "Напред с мегафона",
     frameColor: "#374151",
     phrase: "Извинете се, бе! Извинете се!",
     specialName: "Ураган от трибуната",

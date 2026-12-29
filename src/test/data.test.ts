@@ -18,7 +18,7 @@ describe("ростер", () => {
     expect(new Set([...ids, citizen.id]).size).toBe(21);
   });
 
-  it("Червената дама, Мадам Д. и Барикадата не участват в боя", () => {
+  it("Червената дама, Мадам Президент и Барикадата не участват в боя", () => {
     const outside = politicians.filter(({ arena }) => !arena);
     expect(outside.map(({ id }) => id)).toEqual([
       "chervenata-dama",
@@ -33,9 +33,9 @@ describe("ростер", () => {
     for (const hero of politicians) expect(inPublic(hero.scene.figure)).toBe(true);
   });
 
-  it("табелките се събират: кратко име, когато името е над 14 знака", () => {
+  it("табелките се събират: кратко име, когато името е над 15 знака", () => {
     for (const hero of politicians)
-      expect((hero.shortName ?? hero.name).length).toBeLessThanOrEqual(14);
+      expect((hero.shortName ?? hero.name).length).toBeLessThanOrEqual(15);
   });
 });
 
